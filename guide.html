@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- 紹介と使い方（2026-12-23 한결、이스타님「사용법 페이지를 만들어서 넣어줘」）。公開先：goldgearloom/est-kiner-privacy の guide.html（ストアのホームページ URL）。EST キンシートの store/guide-ja.html と同じ形 -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>紹介と使い方 - EST キンER</title>
+<style>
+  body { font-family: system-ui, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif; line-height: 1.8; max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; color: #1f2328; background: #fff; }
+  h1 { font-size: 22px; } h2 { font-size: 17px; margin-top: 28px; }
+  ol, ul { padding-left: 1.3em; } li { margin: 4px 0; }
+  .lead { font-size: 15px; }
+  .note { color: #59636e; font-size: 14px; }
+  .links a { margin-right: 16px; }
+  .badge { display: inline-block; font-size: 12px; color: #59636e; border: 1px solid #d8dee4; border-radius: 10px; padding: 1px 8px; margin-left: 6px; vertical-align: 1px; }
+  figure { margin: 16px 0; } figure img { width: 100%; height: auto; border: 1px solid #d8dee4; border-radius: 6px; } figcaption { font-size: 13px; color: #59636e; }
+  a { color: #0969da; }
+  @media (prefers-color-scheme: dark) { body { background: #16191d; color: #e6edf3; } .note, .badge, figcaption { color: #9aa4ae; } .badge, figure img { border-color: #3a4048; } a { color: #4493f8; } }
+</style>
+</head>
+<body>
+<h1>EST キンER — 紹介と使い方</h1>
+<p class="lead">Kintone のアプリどうしのつながり（ルックアップ・関連レコード一覧・アプリアクション）を、<strong>フィールドまで見える関係図（ER 図）</strong>にする Chrome 拡張機能です。使うには Kintone（cybozu.com）のアカウントが必要です。ほかのサイトでは何もしません。</p>
+<p class="note">現在の公開版は無料版です。ご意見・不具合のご報告は、<a href="https://docs.google.com/forms/d/e/1FAIpQLScaxj9qcE3RnriGVgYd0012obi4z_EZxlCSu-cmpMpROoPO7A/viewform" rel="noopener noreferrer">お問い合わせフォーム</a>か goldgearloom@gmail.com までお寄せください。</p>
+
+<figure>
+  <img src="images/live-1.png" alt="スペースごとに枠でまとめたアプリの関係図（架空のデータ）" width="1280" height="800">
+  <figcaption>スペースごとに枠でまとめた関係図（架空のデータ）</figcaption>
+</figure>
+
+<h2>始め方</h2>
+<ol>
+  <li>Chrome ウェブストアから「EST キンER」を追加します。</li>
+  <li>Kintone にログインした画面で、ブラウザー右上のこの拡張機能のボタンを押します。</li>
+  <li>読み込む範囲（<strong>見られるすべてのアプリ・スペース・アプリ</strong>）を選んで読み込むと、新しいタブに関係図が開きます。</li>
+</ol>
+<p class="note">関係図の画面の右上（？）の「使い方」に、図の見方・操作・書き出しの説明がすべて入っています。</p>
+
+<h2>できること</h2>
+<ul>
+  <li>ルックアップ・関連レコード一覧・アプリアクションの線を、<strong>フィールドの行どうし</strong>で結んで表示</li>
+  <li>アプリを選ぶと、右の「詳細」に、参照しているアプリ・参照されているアプリと、フィールドの対応が出ます</li>
+  <li>あるアプリを変えると<strong>影響を受けるアプリ</strong>を、たどって確かめる</li>
+  <li><strong>スペースごとに枠でまとめる</strong>、箱とスペースに色を付ける、動かした操作を元に戻す</li>
+  <li>「アプリの情報」で、一つのアプリの設定（フィールド・一覧・プロセス管理・権限など）を区分ごとに見る（見るだけ）</li>
+  <li>「ドメインのまとめ」で、プラグインや外から読み込んでいる JavaScript / CSS を点検する</li>
+  <li>関係図を<strong>画像（PNG）</strong>に書き出す（無料版では透かしが入ります）</li>
+</ul>
+
+<h2>ルックアップ・関連レコード一覧を直す</h2>
+<p>直し方を、その場で確かめられます。有料版では、まず<strong>動作テスト環境</strong>に保存し、確かめてから<strong>運用環境に反映</strong>する 2 段階で直せます。保存の前に、元の設定のバックアップをパソコンに残します。</p>
+
+<h2>アクセス権のとおりに動きます</h2>
+<ul>
+  <li>見られるのは、ご自身のアカウントに権限がある範囲だけです。</li>
+  <li>権限がなくて見えないつながりは、図の下の<strong>「見えない関係があります」</strong>でお知らせします（つながりがないとは描きません）。</li>
+</ul>
+
+<h2>データの扱い</h2>
+<p>読むのは<strong>アプリの設定だけ</strong>で、レコード（アプリに入っているデータ）は読みません。読んだ内容は、この拡張機能の画面の中だけで使い、<strong>開発者のサーバーや AI など外部には送りません</strong>。Kintone のプラグインではないので、インストールの申請は不要です。くわしくは<a href="https://goldgearloom.github.io/est-kiner-privacy/" rel="noopener noreferrer">プライバシーポリシー</a>をご覧ください。</p>
+
+<h2>有料版について<span class="badge">準備中</span></h2>
+<p>今の公開版は<strong>無料版だけ</strong>です。有料版（SVG・Mermaid・Excel などへの書き出し、透かしを外す、図を保存して前回と比べる、ルックアップ・関連レコード一覧の保存と反映など）は準備中で、今の版では使えません。</p>
+
+<h2>お問い合わせ</h2>
+<p><a href="https://docs.google.com/forms/d/e/1FAIpQLScaxj9qcE3RnriGVgYd0012obi4z_EZxlCSu-cmpMpROoPO7A/viewform" rel="noopener noreferrer">お問い合わせフォーム（Google フォーム）</a>か、メール（goldgearloom@gmail.com）でお送りください。フォーム・メールには、Kintone のドメイン・アプリの設定・個人情報を書かないでください。</p>
+
+<p class="links"><a href="https://goldgearloom.github.io/est-kiner-privacy/" rel="noopener noreferrer">プライバシーポリシー</a></p>
+<p class="note">「Kintone」はサイボウズ株式会社の登録商標です。本拡張機能はサイボウズ株式会社とは関係のない、個人が開発したものです（サイボウズ非公式）。サイボウズ株式会社の動作保証・サポートの対象ではありません。</p>
+</body>
+</html>
